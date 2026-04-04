@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Integration {
+  id              String   @id @default(cuid())
+  name            String
+  dropboxFolder   String
+  dropboxAccount  String
+  dropboxToken    String?
+  dropboxRefresh  String?
+  ghlApiKey       String
+  ghlSubAccountId String
+  ghlSubAccountName String
+  syncFrequency   Int      @default(15)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  typeMappings     TypeMapping[]
+  campaignMappings CampaignMapping[]
+  syncLogs         SyncLog[]
+}
+
+model TypeMapping {
+  id            String      @id @default(cuid())
+  sourceType    String
+  destination   String
+  integrationId String
+  integration   Integration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
+  createdAt     DateTime    @default(now())
+}
+
+model CampaignMapping {
+  id              String      @id @default(cuid())
+  dropboxFolder   String
+  socialChannel   String
+  itemCount       Int         @default(0)
+  integrationId   String
+  integration     Integration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
+  createdAt       DateTime    @default(now())
+}
+
+model SyncLog {
+  id            String      @id @default(cuid())
+  fileName      String
+  filePath      String
+  fileType      String
+  sourceFolder  String
+  destination   String
+  status        String      @default("synced")
+  ghlPostId     String?
+  integrationId String
+  integration   Integration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
+  syncedAt      DateTime    @default(now())
+}
+
+model SyncState {
+  id          String   @id @default(cuid())
+  cursor      String?
+  lastSyncAt  DateTime @default(now())
+  filesTotal  Int      @default(0)
+  isRunning   Boolean  @default(false)
+}

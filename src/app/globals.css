@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@layer base {
+  body {
+    @apply bg-surface font-body text-on-surface antialiased;
+  }
+
+  :root {
+    --color-primary: #004bca;
+    --color-primary-container: #0061ff;
+    --color-surface: #f6fafe;
+    --color-surface-container-low: #f0f4f8;
+    --color-on-surface: #171c1f;
+    --color-on-secondary-container: #4b637e;
+  }
+}
+
+@layer components {
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-flex;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .primary-gradient {
+    background: linear-gradient(135deg, #004bca 0%, #0061ff 100%);
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .font-headline {
+    font-family: 'Manrope', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-surface {
+    @apply bg-[#f6fafe];
+  }
+
+  .bg-surface-container-low {
+    @apply bg-[#f0f4f8];
+  }
+
+  .text-primary {
+    @apply text-[#004bca];
+  }
+
+  .text-primary-container {
+    @apply text-[#0061ff];
+  }
+
+  .text-on-surface {
+    @apply text-[#171c1f];
+  }
+
+  .text-on-secondary-container {
+    @apply text-[#4b637e];
+  }
+
+  .border-outline-variant {
+    @apply border-[#cdd9e0];
+  }
+
+  .bg-tertiary {
+    @apply bg-[#006a4e];
+  }
+
+  .text-tertiary {
+    @apply text-[#006a4e];
+  }
+
+  .bg-secondary-container {
+    @apply bg-[#b3c9dd];
+  }
+}
