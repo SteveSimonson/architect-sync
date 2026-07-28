@@ -16,6 +16,7 @@ Questions and answers live in [GitHub Discussions](https://github.com/SteveSimon
 - **Type-Based Routing** - Intelligent routing based on file type (images → social posts, videos → media library)
 - **Campaign Mapping** - Link specific Dropbox folders to specific social channels for organized campaigns
 - **Activity Logging** - Comprehensive logging with search, filtering, and status tracking
+- **Community Q&A** - Setup help via GitHub Discussions
 - **Responsive Dashboard UI** - Modern dashboard with Material Design 3 inspired styling
 - **SQLite Database** - Lightweight persistent storage with Prisma ORM for scalability
 
