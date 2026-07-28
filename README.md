@@ -4,6 +4,10 @@ Real-time sync engine between Dropbox cloud storage and Go High Level (GHL) mark
 
 **Intended for use with https://automate.parsimony.com**
 
+## Community
+
+Questions and answers live in [GitHub Discussions](https://github.com/SteveSimonson/architect-sync/discussions) (Q&A category).
+
 ## Features
 
 - **Dropbox OAuth Integration** - Secure OAuth2 authentication with automatic token refresh
