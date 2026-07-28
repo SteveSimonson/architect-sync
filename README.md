@@ -2,8 +2,6 @@
 
 Real-time sync engine between Dropbox cloud storage and Go High Level (GHL) marketing workflows. Automatically detects new media assets in Dropbox and syncs them to GHL social posts and media library with intelligent type-based routing and campaign mapping.
 
-DO NOT USE - The prompt went wrong.
-
 **Intended for use with https://automate.parsimony.com**
 
 ## Features
